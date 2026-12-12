@@ -1,4 +1,4 @@
-"""Command line entry point for zotero-local-mcp."""
+"""Command line entry point for zotero-sqlite-mcp."""
 
 from __future__ import annotations
 
@@ -24,11 +24,11 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 def cmd_setup(args: argparse.Namespace) -> int:
     """Print a WorkBuddy MCP config entry using the installed command."""
-    command = shutil.which("zotero-local-mcp") or os.path.join(
-        os.path.dirname(os.path.dirname(sys.executable)), "bin", "zotero-local-mcp"
+    command = shutil.which("zotero-sqlite-mcp") or os.path.join(
+        os.path.dirname(os.path.dirname(sys.executable)), "bin", "zotero-sqlite-mcp"
     )
     if not os.path.isfile(command) and not shutil.which(command):
-        command = "zotero-local-mcp"
+        command = "zotero-sqlite-mcp"
     entry = {
         "mcpServers": {
             "zotero": {
@@ -63,7 +63,7 @@ def cmd_status(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="zotero-local-mcp",
+        prog="zotero-sqlite-mcp",
         description="Read-only MCP server for your local Zotero library.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

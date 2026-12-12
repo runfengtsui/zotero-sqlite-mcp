@@ -44,7 +44,7 @@ FULLTEXT_CACHE = os.path.join(
     os.environ.get("XDG_CACHE_HOME")
     or os.environ.get("LOCALAPPDATA")
     or os.path.join(os.path.expanduser("~"), ".cache"),
-    "zotero-local-mcp",
+    "zotero-sqlite-mcp",
     "fulltext",
 )
 SNAPSHOT_MIN_INTERVAL = float(os.environ.get("ZOTERO_SNAPSHOT_MIN_INTERVAL", "5"))

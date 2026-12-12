@@ -1,6 +1,6 @@
 # Zotero Local MCP
 
-[GitHub 仓库](https://github.com/runfengtsui/zotero-local-mcp) · [问题反馈](https://github.com/runfengtsui/zotero-local-mcp/issues)
+[GitHub 仓库](https://github.com/runfengtsui/zotero-sqlite-mcp) · [问题反馈](https://github.com/runfengtsui/zotero-sqlite-mcp/issues)
 
 一个只读 MCP 服务，让 AI 客户端直接读取本机 Zotero 文献库的条目、摘要和论文全文。
 
@@ -30,24 +30,24 @@
 
 ### 步骤
 
-安装命令，会同时安装依赖并注册 `zotero-local-mcp` 可执行文件：
+安装命令，会同时安装依赖并注册 `zotero-sqlite-mcp` 可执行文件：
 
 ```bash
-uv tool install zotero-local-mcp
+uv tool install zotero-sqlite-mcp
 ```
 
 其他安装方式：
 
 ```bash
-pipx install zotero-local-mcp
-pip install zotero-local-mcp
+pipx install zotero-sqlite-mcp
+pip install zotero-sqlite-mcp
 ```
 
 从源码安装：
 
 ```bash
 git clone <repository-url>
-cd zotero-local-mcp
+cd zotero-sqlite-mcp
 uv tool install .
 ```
 
@@ -56,8 +56,8 @@ uv tool install .
 验证安装：
 
 ```bash
-zotero-local-mcp --version
-zotero-local-mcp status
+zotero-sqlite-mcp --version
+zotero-sqlite-mcp status
 ```
 
 `status` 输出数据目录、数据库路径、是否找到数据库和可用引擎。
@@ -81,22 +81,22 @@ export ZOTERO_DATA_DIR="/path/to/your/Zotero"
 
 | 命令 | 作用 |
 |---|---|
-| `zotero-local-mcp` | 启动 MCP 服务，等同于 `serve` |
-| `zotero-local-mcp serve` | 通过 stdio 启动 MCP 服务 |
-| `zotero-local-mcp status` | 显示数据目录、数据库状态和可用引擎 |
-| `zotero-local-mcp setup` | 打印 WorkBuddy 的 MCP 配置片段 |
-| `zotero-local-mcp setup --data-dir /path/to/Zotero` | 打印带指定数据目录的配置片段 |
-| `zotero-local-mcp --version` | 显示版本 |
+| `zotero-sqlite-mcp` | 启动 MCP 服务，等同于 `serve` |
+| `zotero-sqlite-mcp serve` | 通过 stdio 启动 MCP 服务 |
+| `zotero-sqlite-mcp status` | 显示数据目录、数据库状态和可用引擎 |
+| `zotero-sqlite-mcp setup` | 打印 WorkBuddy 的 MCP 配置片段 |
+| `zotero-sqlite-mcp setup --data-dir /path/to/Zotero` | 打印带指定数据目录的配置片段 |
+| `zotero-sqlite-mcp --version` | 显示版本 |
 
 ## 接入 MCP 客户端
 
-运行 `zotero-local-mcp setup`，把输出的配置片段合并进客户端的 `mcpServers`：
+运行 `zotero-sqlite-mcp setup`，把输出的配置片段合并进客户端的 `mcpServers`：
 
 ```json
 {
   "mcpServers": {
     "zotero": {
-      "command": "zotero-local-mcp",
+      "command": "zotero-sqlite-mcp",
       "args": ["serve"],
       "env": {
         "ZOTERO_DATA_DIR": "/path/to/your/Zotero"
@@ -106,7 +106,7 @@ export ZOTERO_DATA_DIR="/path/to/your/Zotero"
 }
 ```
 
-`env` 块在自动探测成功时可以省略。GUI 客户端找不到命令时，运行 `command -v zotero-local-mcp`（Windows 用 `Get-Command`）获取绝对路径，填进 `command`。Windows 路径可用正斜杠。
+`env` 块在自动探测成功时可以省略。GUI 客户端找不到命令时，运行 `command -v zotero-sqlite-mcp`（Windows 用 `Get-Command`）获取绝对路径，填进 `command`。Windows 路径可用正斜杠。
 
 配置保存后在客户端里启用服务，然后调用 `zotero_library_status` 检查连接。返回内容包含文献数量、附件数量和可用引擎。
 
@@ -120,7 +120,7 @@ export ZOTERO_DATA_DIR="/path/to/your/Zotero"
 
 快照按文件修改时间和大小刷新，最小间隔 5 秒，可通过 `ZOTERO_SNAPSHOT_MIN_INTERVAL` 调整。
 
-服务不写入 Zotero 数据库，不修改附件，不与 Zotero Web API 通信。全文缓存写在 `~/.cache/zotero-local-mcp/fulltext/`（Windows 下在 `%LOCALAPPDATA%`）。
+服务不写入 Zotero 数据库，不修改附件，不与 Zotero Web API 通信。全文缓存写在 `~/.cache/zotero-sqlite-mcp/fulltext/`（Windows 下在 `%LOCALAPPDATA%`）。
 
 ### 全文提取引擎
 
