@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zotero-local-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for a local Zotero SQLite library, with PDF full-text extraction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["zotero", "mcp", "pdf", "research", "literature"]
+dependencies = [
+    "mcp<2",
+    "pdf-inspector>=1.27",
+    "pymupdf>=1.24",
+]
+
+[project.scripts]
+zotero-local-mcp = "zotero_local_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/runfengtsui/zotero-local-mcp"
+Repository = "https://github.com/runfengtsui/zotero-local-mcp"
+Issues = "https://github.com/runfengtsui/zotero-local-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zotero_local_mcp"]
