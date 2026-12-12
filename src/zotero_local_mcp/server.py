@@ -222,7 +222,7 @@ def _attachments(con: sqlite3.Connection, item_id: int) -> list[str]:
     result = []
     for r in _attachment_rows(con, item_id):
         path = r["path"] or ""
-        local = _local_attachment_path(r)
+        local = _resolve_path(path, r["key"])
         if local and os.path.isfile(local):
             result.append(f"{local} ({r['contentType'] or 'file'}, key={r['key']})")
         else:

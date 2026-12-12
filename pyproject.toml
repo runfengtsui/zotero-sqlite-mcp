@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "zotero-sqlite-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Read-only MCP server for a local Zotero SQLite library, with PDF full-text extraction"
 readme = "README.md"
 requires-python = ">=3.10"

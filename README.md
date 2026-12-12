@@ -46,7 +46,7 @@ pip install zotero-sqlite-mcp
 从源码安装：
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/runfengtsui/zotero-sqlite-mcp
 cd zotero-sqlite-mcp
 uv tool install .
 ```
